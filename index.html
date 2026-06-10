@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Светлана Антонова — Интеллект-тренер | Super Jump</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fffdf4;
+      color: #2d2a1e;
+      overflow-x: hidden;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --gold: #f5c518;
+      --gold-dark: #e0a800;
+      --gold-light: #fff3b0;
+      --amber: #f59e0b;
+      --warm: #fef3c7;
+      --cream: #fffdf4;
+      --brown: #78350f;
+      --text: #2d2a1e;
+      --text-light: #6b5e3e;
+      --white: #ffffff;
+      --shadow: 0 4px 24px rgba(245,197,24,0.18);
+      --shadow-lg: 0 8px 48px rgba(245,197,24,0.28);
+    }
+
+    /* ===== PARTICLE CANVAS ===== */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(255,253,244,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid rgba(245,197,24,0.25);
+      transition: box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      box-shadow: 0 2px 24px rgba(245,197,24,0.18);
+    }
+    #navbar .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    #navbar .logo .logo-star {
+      display: inline-block;
+      font-size: 1.3rem;
+      animation: spin-slow 6s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    #navbar ul {
+      display: flex;
+      list-style: none;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+    }
+    #navbar ul li a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 20px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    #navbar ul li a:hover {
+      background: var(--gold);
+      color: var(--brown);
+    }
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--brown);
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(255,253,244,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid rgba(245,197,24,0.3);
+      z-index: 999;
+      padding: 1rem 2rem 1.5rem;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu ul { list-style: none; }
+    #mobile-menu ul li { padding: 0.5rem 0; border-bottom: 1px solid rgba(245,197,24,0.15); }
+    #mobile-menu ul li a { text-decoration: none; color: var(--brown); font-weight: 600; font-size: 0.95rem; }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section { position: relative; z-index: 1; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      text-align: center;
+      padding: 1.5rem 0;
+      position: relative;
+      z-index: 1;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      display: inline-block;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold));
+      vertical-align: middle;
+      margin: 0 1rem;
+    }
+    .divider::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+    .divider-icon {
+      font-size: 1.4rem;
+      display: inline-block;
+      animation: pulse-icon 2s ease-in-out infinite;
+    }
+    @keyframes pulse-icon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    /* ===== BADGE / LABEL ===== */
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--gold-dark); font-style: italic; }
+    .section-intro {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 640px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #fffdf4 0%, #fff8d6 40%, #fef3c7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,197,24,0.22) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+      animation: glow-pulse 4s ease-in-out infinite;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 70%);
+      bottom: -50px;
+      left: -50px;
+      pointer-events: none;
+      animation: glow-pulse 5s ease-in-out infinite reverse;
+    }
+    @keyframes glow-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 0 3rem;
+    }
+    .hero-text { flex: 1; position: relative; z-index: 2; }
+    .hero-tagline {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-tagline::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+    .hero-name .highlight {
+      color: var(--gold-dark);
+      font-style: italic;
+      position: relative;
+      display: inline-block;
+    }
+    .hero-name .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin: 1.2rem 0;
+      max-width: 480px;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--brown);
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.45);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(245,197,24,0.55);
+    }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    .hero-visual { flex: 0 0 420px; position: relative; z-index: 2; }
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-photo-ring {
+      position: absolute;
+      inset: -16px;
+      border-radius: 40% 60% 55% 45% / 45% 55% 60% 40%;
+      border: 3px solid var(--gold);
+      opacity: 0.45;
+      animation: morph-ring 8s ease-in-out infinite;
+    }
+    .hero-photo-ring2 {
+      position: absolute;
+      inset: -32px;
+      border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%;
+      border: 2px solid rgba(245,197,24,0.3);
+      animation: morph-ring 10s ease-in-out infinite reverse;
+    }
+    @keyframes morph-ring {
+      0%, 100% { border-radius: 40% 60% 55% 45% / 45% 55% 60% 40%; }
+      25% { border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%; }
+      50% { border-radius: 45% 55% 60% 40% / 40% 60% 45% 55%; }
+      75% { border-radius: 60% 40% 45% 55% / 55% 45% 40% 60%; }
+    }
+    .hero-photo {
+      width: 360px;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 38% 62% 50% 50% / 40% 40% 60% 60%;
+      box-shadow: 0 12px 60px rgba(245,197,24,0.35), 0 4px 16px rgba(0,0,0,0.12);
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-stat-cards {
+      position: absolute;
+      bottom: -1rem;
+      left: -2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      z-index: 5;
+    }
+    .hero-stat {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1), 0 0 0 1px rgba(245,197,24,0.2);
+      backdrop-filter: blur(8px);
+      animation: float-card 3s ease-in-out infinite;
+      min-width: 180px;
+    }
+    .hero-stat:nth-child(2) { animation-delay: 1.5s; }
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .hero-stat .stat-icon { font-size: 1.4rem; }
+    .hero-stat strong { font-size: 0.85rem; color: var(--brown); display: block; line-height: 1.2; }
+    .hero-stat span { font-size: 0.72rem; color: var(--text-light); }
+
+    /* ===== ABOUT ===== */
+    #about {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-photo-wrap { position: relative; }
+    .about-photo {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      display: block;
+    }
+    .about-photo-deco {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      z-index: -1;
+      opacity: 0.5;
+    }
+    .about-list {
+      list-style: none;
+      margin: 1.2rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .about-list li .ico {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== CERTIFICATES ===== */
+    #certs {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #fff8d6, #fffdf4);
+    }
+    .certs-header { text-align: center; margin-bottom: 3rem; }
+    .certs-desc {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0.5rem auto 0;
+    }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .cert-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.15);
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      border: 2px solid rgba(245,197,24,0.2);
+      background: var(--white);
+      position: relative;
+    }
+    .cert-card::after {
+      content: '🔍';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 2rem;
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    .cert-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(245,197,24,0.3);
+      border-color: var(--gold);
+    }
+    .cert-card:hover::after { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    .cert-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s;
+    }
+    .cert-card:hover img { opacity: 0.7; }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,15,5,0.93);
+      z-index: 9000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeIn 0.2s ease;
+    }
+    .lightbox.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 82vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 0 60px rgba(245,197,24,0.3);
+    }
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    .lightbox-btn {
+      background: rgba(245,197,24,0.2);
+      border: 1px solid rgba(245,197,24,0.4);
+      color: var(--gold);
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-btn:hover { background: var(--gold); color: var(--brown); }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+    .lightbox-close:hover { background: rgba(245,197,24,0.4); }
+
+    /* ===== REVIEWS ===== */
+    #reviews {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.1);
+      border: 1px solid rgba(245,197,24,0.15);
+      position: relative;
+      transition: all 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(245,197,24,0.22);
+    }
+    .review-card::before {
+      content: '"';
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 0.5rem;
+      left: 1.2rem;
+      pointer-events: none;
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: 2px;
+    }
+    .review-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--brown);
+      flex-shrink: 0;
+    }
+    .review-name { font-weight: 700; font-size: 0.9rem; color: var(--brown); }
+    .review-city { font-size: 0.78rem; color: var(--text-light); }
+    .reviews-more {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ===== TEST ===== */
+    #test {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #fff8d6, #fef3c7, #fffdf4);
+    }
+    .test-inner {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .test-left h2 { margin-bottom: 0.8rem; }
+    .test-progress-wrap {
+      margin-bottom: 1.2rem;
+    }
+    .test-progress-bar-bg {
+      background: rgba(245,197,24,0.2);
+      border-radius: 8px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .test-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      border-radius: 8px;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+    }
+    .test-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 0.3rem;
+    }
+    .test-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .test-card {
+      background: var(--white);
+      border: 2px solid rgba(245,197,24,0.2);
+      border-radius: 14px;
+      padding: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      transition: all 0.25s;
+      user-select: none;
+    }
+    .test-card:hover {
+      border-color: var(--gold);
+      background: var(--warm);
+    }
+    .test-card.active {
+      border-color: var(--gold-dark);
+      background: var(--gold-light);
+      box-shadow: 0 4px 16px rgba(245,197,24,0.3);
+    }
+    .test-card .tc-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .test-card .tc-text { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+    .test-result {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      animation: slideUp 0.4s ease;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .test-result-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+    .test-result h3 { color: var(--brown); margin-bottom: 0.5rem; }
+    .test-result p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ===== PROGRAM / EXERCISES ===== */
+    #intensive {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .intensive-header { text-align: center; margin-bottom: 3rem; }
+    .pearls-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .pearl-tab {
+      background: var(--warm);
+      border: 2px solid rgba(245,197,24,0.3);
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-light);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pearl-tab:hover, .pearl-tab.active {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: var(--brown);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245,197,24,0.3);
+    }
+    .pearl-content {
+      display: none;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245,197,24,0.15);
+      animation: fadeIn 0.3s ease;
+    }
+    .pearl-content.active { display: flex; gap: 2rem; align-items: flex-start; }
+    .pearl-icon-big {
+      font-size: 3.5rem;
+      flex-shrink: 0;
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, var(--gold-light), var(--warm));
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(245,197,24,0.2);
+    }
+    .pearl-body h3 { font-size: 1.3rem; color: var(--brown); margin-bottom: 0.6rem; }
+    .pearl-body p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.8rem; }
+    .pearl-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+    }
+
+    /* ===== METHODOLOGY ===== */
+    #trainer {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #fff8d6, #fffdf4);
+    }
+    .trainer-header { text-align: center; margin-bottom: 2.5rem; }
+    .trainer-quote {
+      background: var(--white);
+      border-left: 5px solid var(--gold);
+      border-radius: 0 16px 16px 0;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--brown);
+      line-height: 1.7;
+      position: relative;
+    }
+    .trainer-quote cite {
+      display: block;
+      margin-top: 0.8rem;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--amber);
+    }
+    .trainer-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .trainer-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 2px solid rgba(245,197,24,0.15);
+      transition: all 0.3s;
+    }
+    .trainer-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .trainer-card .tc-icon { font-size: 2rem; margin-bottom: 0.7rem; display: block; }
+    .trainer-card h4 { font-size: 0.95rem; color: var(--brown); margin-bottom: 0.4rem; }
+    .trainer-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+    .who-for {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .who-for h3 { color: var(--brown); margin-bottom: 1rem; font-size: 1.15rem; }
+    .who-for ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .who-for ul li {
+      padding: 0.7rem 1rem;
+      background: var(--warm);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .who-for ul li::before { content: '✦'; color: var(--gold-dark); font-size: 0.8rem; flex-shrink: 0; }
+
+    /* ===== ADVANTAGES ===== */
+    #advantages {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .adv-header { text-align: center; margin-bottom: 3rem; }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .adv-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 16px rgba(245,197,24,0.08);
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .adv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .adv-card:hover { transform: translateY(-8px); border-color: rgba(245,197,24,0.3); box-shadow: var(--shadow-lg); }
+    .adv-card:hover::before { transform: scaleX(1); }
+    .adv-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .adv-card h3 { font-size: 1rem; color: var(--brown); margin-bottom: 0.6rem; }
+    .adv-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ===== COMMUNITY ===== */
+    #community {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #fff8d6, #fef3c7);
+    }
+    .community-header { text-align: center; margin-bottom: 3rem; }
+    .community-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .community-text p { color: var(--text); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1rem; }
+    .community-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .val-tag {
+      background: var(--gold-light);
+      border: 1px solid rgba(245,197,24,0.4);
+      border-radius: 20px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brown);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .stat-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(245,197,24,0.15);
+      transition: all 0.3s;
+    }
+    .stat-box:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .stat-box .stat-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--brown);
+      display: block;
+      font-family: 'Playfair Display', serif;
+    }
+    .stat-box .stat-lbl { font-size: 0.8rem; color: var(--text-light); }
+    .stat-box .stat-ico { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+
+    /* ===== CALCULATOR / FORMATS ===== */
+    #calculator {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .calc-header { text-align: center; margin-bottom: 3rem; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .format-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .format-item {
+      background: var(--white);
+      border: 2px solid rgba(245,197,24,0.2);
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.25s;
+    }
+    .format-item:hover, .format-item.active {
+      border-color: var(--gold);
+      background: var(--warm);
+      box-shadow: var(--shadow);
+    }
+    .format-item .fi-icon { font-size: 1.5rem; }
+    .format-item strong { font-size: 0.92rem; color: var(--brown); display: block; }
+    .format-item span { font-size: 0.78rem; color: var(--text-light); }
+    .calc-details {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(245,197,24,0.2);
+    }
+    .calc-details h3 { color: var(--brown); margin-bottom: 0.4rem; font-size: 1.2rem; }
+    .calc-details .c-dur, .calc-details .c-size {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.3rem;
+    }
+    .calc-details ul {
+      list-style: none;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .calc-details ul li {
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 0.5rem 0.8rem;
+      background: var(--warm);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .calc-details ul li::before { content: '✓'; color: var(--gold-dark); font-weight: 900; }
+    .calc-note { font-size: 0.78rem; color: var(--text-light); font-style: italic; margin-bottom: 1.2rem; }
+
+    /* ===== GALLERY ===== */
+    #gallery {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #fff8d6, #fffdf4);
+    }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      aspect-ratio: 3/4;
+    }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(2) { aspect-ratio: 2/3; }
+    .gallery-item:nth-child(3) { aspect-ratio: 2/3; }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 12px 40px rgba(245,197,24,0.3); z-index: 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(120,53,15,0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ===== VIDEOS ===== */
+    #videos {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .videos-header { text-align: center; margin-bottom: 3rem; }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .video-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.12);
+      border: 2px solid rgba(245,197,24,0.15);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(245,197,24,0.25);
+      border-color: var(--gold);
+    }
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .video-card:hover .video-thumb img { transform: scale(1.05); }
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(120,53,15,0.3);
+      transition: background 0.3s;
+    }
+    .video-card:hover .video-play-btn { background: rgba(120,53,15,0.2); }
+    .play-circle {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--brown);
+      box-shadow: 0 4px 24px rgba(245,197,24,0.5);
+      transition: transform 0.3s;
+    }
+    .video-card:hover .play-circle { transform: scale(1.12); }
+    .video-info { padding: 1.2rem; }
+    .video-info h4 { color: var(--brown); font-size: 1rem; margin-bottom: 0.3rem; }
+    .video-info p { color: var(--text-light); font-size: 0.82rem; }
+
+    /* ===== VIDEO MODAL ===== */
+    #videoModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,15,5,0.95);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.25s ease;
+    }
+    #videoModal.active { display: flex; }
+    .video-modal-inner {
+      position: relative;
+      width: min(90vw, 800px);
+      aspect-ratio: 16/9;
+    }
+    .video-modal-inner iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+    .video-modal-close {
+      position: absolute;
+      top: -3rem;
+      right: 0;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .video-modal-close:hover { background: rgba(245,197,24,0.4); }
+
+    /* ===== CTA ===== */
+    #cta-banner {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #78350f, #92400e, #b45309);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(245,197,24,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #cta-banner .badge { background: rgba(245,197,24,0.3); color: var(--gold); border: 1px solid rgba(245,197,24,0.5); }
+    #cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    #cta-banner p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .cta-btn-wrap { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(245,197,24,0.5);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 36px rgba(245,197,24,0.65); }
+
+    /* ===== CONTACTS ===== */
+    #contacts {
+      padding: 5rem 0;
+      background: var(--cream);
+    }
+    .contacts-header { text-align: center; margin-bottom: 3rem; }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 2px solid rgba(245,197,24,0.15);
+      box-shadow: 0 4px 16px rgba(245,197,24,0.08);
+      text-decoration: none;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .contact-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .contact-label { font-size: 0.78rem; font-weight: 700; color: var(--brown); }
+    .contact-value { font-size: 0.7rem; font-weight: 700; color: var(--text-light); word-break: break-all; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 1;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      border: none;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      color: var(--brown);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 500;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: auto; }
+    #scrollTop:hover { transform: translateY(-3px) scale(1.1); }
+
+    /* ===== ANIMATE ON SCROLL ===== */
+    .aos {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .aos.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .aos-left { transform: translateX(-30px); }
+    .aos-left.visible { transform: none; }
+    .aos-right { transform: translateX(30px); }
+    .aos-right.visible { transform: none; }
+    .aos-d1 { transition-delay: 0.1s; }
+    .aos-d2 { transition-delay: 0.2s; }
+    .aos-d3 { transition-delay: 0.3s; }
+    .aos-d4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .trainer-cards { grid-template-columns: repeat(2, 1fr); }
+      .adv-grid { grid-template-columns: repeat(2, 1fr); }
+      .contacts-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      #navbar ul { display: none; }
+      .burger { display: flex; }
+      .hero-inner { flex-direction: column; padding: 3rem 0 2rem; text-align: center; }
+      .hero-visual { flex: none; width: 100%; }
+      .hero-photo { width: 280px; height: 360px; margin: 0 auto; display: block; }
+      .hero-stat-cards { position: relative; bottom: auto; left: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+      .hero-btns { justify-content: center; }
+      .hero-name .highlight::after { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo-wrap { max-width: 300px; margin: 0 auto; }
+      .certs-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid, .reviews-more { grid-template-columns: 1fr 1fr; }
+      .test-inner { grid-template-columns: 1fr; }
+      .test-cards { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .community-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .videos-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .certs-grid { grid-template-columns: 1fr; }
+      .reviews-grid, .reviews-more { grid-template-columns: 1fr; }
+      .trainer-cards { grid-template-columns: 1fr 1fr; }
+      .adv-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+      .pearl-content.active { flex-direction: column; }
+      .hero-tagline { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo"><span class="logo-star">✦</span> Светлана Антонова</a>
+  <ul>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#certs">Сертификаты</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#test">Тест</a></li>
+    <li><a href="#intensive">Программа</a></li>
+    <li><a href="#trainer">Методика</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#videos">Видео</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <div class="burger" onclick="toggleMobileMenu()" id="burgerBtn">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <ul>
+    <li><a href="#about" onclick="closeMobileMenu()">Обо мне</a></li>
+    <li><a href="#certs" onclick="closeMobileMenu()">Сертификаты</a></li>
+    <li><a href="#reviews" onclick="closeMobileMenu()">Отзывы</a></li>
+    <li><a href="#test" onclick="closeMobileMenu()">Тест энергии</a></li>
+    <li><a href="#intensive" onclick="closeMobileMenu()">Программа</a></li>
+    <li><a href="#trainer" onclick="closeMobileMenu()">Методика</a></li>
+    <li><a href="#gallery" onclick="closeMobileMenu()">Галерея</a></li>
+    <li><a href="#videos" onclick="closeMobileMenu()">Видео</a></li>
+    <li><a href="#contacts" onclick="closeMobileMenu()">Контакты</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="section">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tagline">Интеллект-тренер · Super Jump</div>
+        <h1 class="hero-name">
+          Светлана<br><span class="highlight">Антонова</span>
+        </h1>
+        <p class="hero-desc">Путь к внутренней силе — ясность, энергия и уверенный рост в каждой сфере вашей жизни</p>
+        <p class="hero-sub">Сертифицированный интеллект-тренер и ваш надёжный проводник к ментальной свободе</p>
+        <div class="hero-btns">
+          <a href="https://account.superjump.com/register/187358" target="_blank" class="btn-primary">⚡ Присоединиться</a>
+          <a href="#about" class="btn-secondary">Узнать больше</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-ring2"></div>
+          <div class="hero-photo-ring"></div>
+          <img src="img/5.jpg" alt="Светлана Антонова — Интеллект-тренер Super Jump" class="hero-photo">
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat">
+            <span class="stat-icon">🌍</span>
+          <div class="hero-stat">
+            <span class="stat-icon">⚡</span>
+            <div>
+              <strong>10 дней интенсива</strong>
+              <span>Эффект уже со 2-го дня</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo-wrap aos aos-left">
+          <img src="img/1.jpg" alt="Светлана Антонова" class="about-photo">
+          <div class="about-photo-deco"></div>
+        </div>
+        <div class="aos aos-right">
+          <span class="badge">Обо мне и моём призвании</span>
+          <h2 class="section-title">Я Светлана Антонова —<br><span>твой проводник</span> к ресурсному состоянию</h2>
+          <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1rem;">
+            Я убеждена: каждый человек способен жить в полную силу, с ясным умом и горящим сердцем. Именно поэтому я стала интеллект-тренером международной системы Super Jump — чтобы помогать людям обретать внутреннюю опору и раскрывать свой подлинный потенциал.
+          </p>
+          <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1.2rem;">
+            Я обучаю системе простых, но мощных ментальных упражнений. Они занимают минимум времени, но дают колоссальный заряд жизненных сил — и это подтверждают сотни людей по всему миру.
+          </p>
+          <p style="color: var(--brown); font-weight: 600; margin-bottom: 0.8rem;">Наши 10-дневные онлайн-интенсивы:</p>
+          <ul class="about-list">
+            <li><span class="ico">⚡</span><span>Восстанавливают энергию: уходят хроническая усталость и апатия</span></li>
+            <li><span class="ico">🧠</span><span>Дают ментальную гигиену: полный контроль над тревожными мыслями</span></li>
+            <li><span class="ico">🛡️</span><span>Формируют стрессоустойчивость: надёжный щит от информационного негатива</span></li>
+            <li><span class="ico">🎯</span><span>Возвращают ясность фокуса: понимание своих целей и рост доходов</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- CERTIFICATES -->
+<section id="certs" class="section">
+  <div style="padding: 5rem 0; background: linear-gradient(135deg, #fff8d6, #fffdf4);">
+    <div class="container">
+      <div class="certs-header aos">
+        <span class="badge">Квалификация</span>
+        <h2 class="section-title">Сертификаты</h2>
+        <p class="certs-desc">Светлана Антонова — сертифицированный интеллект-тренер международной системы Super Jump. Путь непрерывной практики, профессионального роста и подлинной трансформации сотен учеников по всему миру.</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card aos aos-d1" onclick="openCertLightbox(0)">
+          <img src="img/cert-1.jpg" alt="Сертификат 1">
+        </div>
+        <div class="cert-card aos aos-d2" onclick="openCertLightbox(1)">
+          <img src="img/cert-2.jpg" alt="Сертификат 2">
+        </div>
+        <div class="cert-card aos aos-d3" onclick="openCertLightbox(2)">
+          <img src="img/cert-3.jpg" alt="Сертификат 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERT LIGHTBOX -->
+<div class="lightbox" id="certLightbox">
+  <button class="lightbox-close" onclick="closeCertLightbox()">✕</button>
+  <img src="" id="certLightboxImg" alt="Сертификат">
+  <div class="lightbox-nav">
+    <button class="lightbox-btn" onclick="changeCert(-1)">&#8592;</button>
+    <span id="certCounter">1 / 3</span>
+    <button class="lightbox-btn" onclick="changeCert(1)">&#8594;</button>
+  </div>
+</div>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="reviews-header aos">
+        <span class="badge">Отзывы</span>
+        <h2 class="section-title">Что говорят <span>участники</span></h2>
+        <p class="section-intro" style="margin: 0.5rem auto 0;">Живые истории людей, которые прошли интенсив и открыли в себе новые ресурсы</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card aos aos-d1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">После первых трёх занятий я почувствовала, как уходит тяжесть с плеч. Раньше по утрам с трудом вставала — теперь просыпаюсь с желанием действовать. Светлана объясняет всё так просто и тепло, что хочется практиковать снова и снова.</p>
+          <div class="review-author">
+            <div class="review-avatar">А</div>
+            <div>
+              <div class="review-name">Анастасия К.</div>
+              <div class="review-city">Москва</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card aos aos-d2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Я скептически относилась к онлайн-курсам, но подруга уговорила попробовать. Уже на 2-й день заметила, что тревожные мысли стали тише. Через 10 дней я чувствовала себя совершенно другим человеком — спокойным и уверенным.</p>
+          <div class="review-author">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-name">Марина Л.</div>
+              <div class="review-city">Санкт-Петербург</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card aos aos-d3">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Как предприниматель, я постоянно работал на износ. После интенсива у Светланы нашёл баланс между работой и жизнью. Появилась ясность в голове и новые идеи для бизнеса. Рекомендую всем, кто застрял в рутине!</p>
+          <div class="review-author">
+            <div class="review-avatar">Д</div>
+            <div>
+              <div class="review-name">Дмитрий В.</div>
+              <div class="review-city">Екатеринбург</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-more">
+        <div class="review-card aos aos-d1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Была в декрете, чувствовала себя потерянной. Курс помог восстановить силы и поверить в себя. Светлана — удивительный человек: внимательная, поддерживающая, профессиональная. Теперь чувствую вкус к жизни снова!</p>
+          <div class="review-author">
+            <div class="review-avatar">О</div>
+            <div>
+              <div class="review-name">Ольга Р.</div>
+              <div class="review-city">Казань</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card aos aos-d2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Техника «200 улыбок» поначалу казалась странной, но эффект поразительный! Стресс уходит за минуты. Я прошла курс вместе с мужем — мы оба изменились, отношения стали намного теплее. Огромная благодарность Светлане!</p>
+          <div class="review-author">
+            <div class="review-avatar">Е</div>
+            <div>
+              <div class="review-name">Елена Ф.</div>
+              <div class="review-city">Новосибирск</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card aos aos-d3">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Работаю психологом и всегда ищу новые инструменты. Super Jump — это нечто уникальное: научная база плюс практические упражнения, которые реально работают. Светлана — настоящий мастер своего дела. Рекомендую коллегам!</p>
+          <div class="review-author">
+            <div class="review-avatar">Н</div>
+            <div>
+              <div class="review-name">Наталья С.</div>
+              <div class="review-city">Краснодар</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- TEST -->
+<section id="test" class="section">
+  <div style="padding: 5rem 0; background: linear-gradient(135deg, #fff8d6, #fef3c7, #fffdf4);">
+    <div class="container">
+      <div class="test-inner">
+        <div class="test-left">
+          <span class="badge aos">Экспресс-диагностика</span>
+          <h2 class="section-title aos">Определи свой уровень энергии</h2>
+          <p class="section-intro aos">Отметь утверждения, которые резонируют с тобой прямо сейчас. Система мгновенно оценит состояние твоего ментального ресурса.</p>
+          <div class="test-progress-wrap aos" style="margin-top: 1.5rem;">
+            <div class="test-progress-text">
+              <span>Выбрано: <strong id="checkedCount">0</strong> из 8</span>
+              <span id="testPercent">0%</span>
+            </div>
+            <div class="test-progress-bar-bg">
+              <div class="test-progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+          <div id="testResultBox" class="test-result" style="display:none;">
+            <div class="test-result-label" id="resultLabel">Диагностика</div>
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+          </div>
+        </div>
+        <div>
+          <div class="test-cards">
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">😴</span>
+              <span class="tc-text">Быстро устаю, тяжело вставать даже после долгого сна</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">💭</span>
+              <span class="tc-text">Постоянно прокручиваю негативные мысли или прошлые обиды</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">😟</span>
+              <span class="tc-text">Испытываю тревожность от новостей, будущего или работы</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">😠</span>
+              <span class="tc-text">Часто раздражаюсь на близких по пустякам</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">🌫️</span>
+              <span class="tc-text">Потерял(а) ясность целей, не знаю куда двигаться</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">💸</span>
+              <span class="tc-text">Упёрся(лась) в финансовый потолок, нет сил на большее</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">😶</span>
+              <span class="tc-text">Не хватает уверенности отстаивать своё мнение публично</span>
+            </div>
+            <div class="test-card" onclick="toggleTestCard(this)">
+              <span class="tc-icon">🌑</span>
+              <span class="tc-text">Чувствую одиночество, не хватает поддерживающего окружения</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- INTENSIVE / PROGRAM -->
+<section id="intensive" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="intensive-header aos">
+        <span class="badge">Программа тренировок</span>
+        <h2 class="section-title">Ключевые упражнения <span>Super Jump</span></h2>
+        <p class="section-intro" style="margin: 0 auto;">Основа методики — мощнейшие интеллектуальные и эмоциональные практики для современных занятых людей. Нажмите на вкладку, чтобы изучить каждую.</p>
+      </div>
+      <div class="pearls-tabs">
+        <button class="pearl-tab active" onclick="showPearl(0, this)">🌟 Улыбки</button>
+        <button class="pearl-tab" onclick="showPearl(1, this)">🧠 Мысли</button>
+        <button class="pearl-tab" onclick="showPearl(2, this)">👑 Осанка</button>
+        <button class="pearl-tab" onclick="showPearl(3, this)">💧 Здоровье</button>
+        <button class="pearl-tab" onclick="showPearl(4, this)">❤️ Чувства</button>
+        <button class="pearl-tab" onclick="showPearl(5, this)">🎧 Аудио</button>
+        <button class="pearl-tab" onclick="showPearl(6, this)">🛡️ Защита</button>
+        <button class="pearl-tab" onclick="showPearl(7, this)">🌟 Цель</button>
+      </div>
+      <div id="pearl-0" class="pearl-content active">
+        <div class="pearl-icon-big">🌟</div>
+        <div class="pearl-body">
+          <h3>«200 улыбок»</h3>
+          <p>Ускоряет выработку гормонов радости, повышает работоспособность и креативность, снимает накопившуюся усталость буквально за несколько минут.</p>
+          <span class="pearl-tag">⚡ Заряд бодрости на весь день</span>
+        </div>
+      </div>
+      <div id="pearl-1" class="pearl-content">
+        <div class="pearl-icon-big">🧠</div>
+        <div class="pearl-body">
+          <h3>«Я — хозяин своих мыслей»</h3>
+          <p>Позволяет переключить ментальное состояние с тревожного на ресурсное, снизить поток негативных мыслей и обрести внутренний покой.</p>
+          <span class="pearl-tag">🧘 Устраняет 90% фонового стресса</span>
+        </div>
+      </div>
+      <div id="pearl-2" class="pearl-content">
+        <div class="pearl-icon-big">👑</div>
+        <div class="pearl-body">
+          <h3>«Осанка короля и королевы»</h3>
+          <p>Повышает уверенность в себе как изнутри, так и во внешнем восприятии. Меняет язык тела и открывает новые возможности в общении.</p>
+          <span class="pearl-tag">💎 Возвращает уверенность в себе</span>
+        </div>
+      </div>
+      <div id="pearl-3" class="pearl-content">
+        <div class="pearl-icon-big">💧</div>
+        <div class="pearl-body">
+          <h3>«Будьте здоровы»</h3>
+          <p>Запускает естественные механизмы восстановления организма, стимулирует появление нестандартных идей и мощный внутренний детокс.</p>
+          <span class="pearl-tag">🌊 Омоложение и очищение</span>
+        </div>
+      </div>
+      <div id="pearl-4" class="pearl-content">
+        <div class="pearl-icon-big">❤️</div>
+        <div class="pearl-body">
+          <h3>«Я — хозяин своих чувств»</h3>
+          <p>Помогает управлять эмоциональными реакциями, формирует стрессоустойчивость и открытость к взаимодействию с людьми.</p>
+          <span class="pearl-tag">💕 Укрепляет отношения с близкими</span>
+        </div>
+      </div>
+      <div id="pearl-5" class="pearl-content">
+        <div class="pearl-icon-big">🎧</div>
+        <div class="pearl-body">
+          <h3>Аудиопрактика</h3>
+          <p>Работает напрямую с подсознательными установками, перепрограммирует убеждения и помогает уверенно двигаться к поставленным целям.</p>
+          <span class="pearl-tag">🚀 Перепрограммирование на успех</span>
+        </div>
+      </div>
+      <div id="pearl-6" class="pearl-content">
+        <div class="pearl-icon-big">🛡️</div>
+        <div class="pearl-body">
+          <h3>Информационный детокс</h3>
+          <p>Освобождает мозг от ненужного информационного шума, восстанавливает концентрацию и сохраняет ментальное здоровье в современном хаосе.</p>
+          <span class="pearl-tag">🧠 Ментальное здоровье в хаосе</span>
+        </div>
+      </div>
+      <div id="pearl-7" class="pearl-content">
+        <div class="pearl-icon-big">🌟</div>
+        <div class="pearl-body">
+          <h3>Главная цель жизни</h3>
+          <p>Помогает обрести осознанность, сменить окружение на поддерживающее, проявить скрытые таланты и реализовать истинный потенциал.</p>
+          <span class="pearl-tag">🌟 Обретение призвания</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- METHODOLOGY -->
+<section id="trainer" class="section">
+  <div style="padding: 5rem 0; background: linear-gradient(135deg, #fff8d6, #fffdf4);">
+    <div class="container">
+      <div class="trainer-header aos">
+        <span class="badge">Почему это работает?</span>
+        <h2 class="section-title">Научная основа <span>и сила методики</span></h2>
+        <p class="section-intro" style="margin: 0 auto;">Super Jump — это синергия восточной мудрости и современной нейробиологии. Никакой эзотерики — только чистая наука и развитие эмоционального интеллекта.</p>
+      </div>
+      <blockquote class="trainer-quote aos">
+        «За 10 дней занятий по 1 часу в день мы создаём новые нейронные связи в вашем мозге. Вы не просто слушаете лекции — вы выполняете практические упражнения в живой группе под моим руководством. Это даёт 100% результат при выполнении всех практик».
+        <cite>— Светлана Антонова</cite>
+      </blockquote>
+      <div class="trainer-cards">
+        <div class="trainer-card aos aos-d1">
+          <span class="tc-icon">🧠</span>
+          <h4>Нейрокоуч</h4>
+          <p>Активация правого полушария и выработка гормонов радости через специальные практики.</p>
+        </div>
+        <div class="trainer-card aos aos-d2">
+          <span class="tc-icon">👑</span>
+          <h4>Ментальный наставник</h4>
+          <p>Бережно провожу через кризисы и помогаю найти внутреннюю точку опоры.</p>
+        </div>
+        <div class="trainer-card aos aos-d3">
+          <span class="tc-icon">⚡</span>
+          <h4>Энергопрактик</h4>
+          <p>Быстрые техники восстановления сил при эмоциональном выгорании за считанные минуты.</p>
+        </div>
+        <div class="trainer-card aos aos-d4">
+          <span class="tc-icon">🤝</span>
+          <h4>Лидер сообщества</h4>
+          <p>Создаю безопасное пространство развития без критики, осуждения и давления.</p>
+        </div>
+      </div>
+      <div class="who-for aos">
+        <h3>Кому идеально подойдёт интенсив?</h3>
+        <ul>
+          <li>Предпринимателям — вернуть фокус, масштабировать доходы и предотвратить выгорание</li>
+          <li>Мамам в декрете — найти время для себя, восполнить силы и вернуть радость жизни</li>
+          <li>Психологам и коучам — освоить новые инструменты для работы с клиентами и расширить практику</li>
+          <li>Всем в поиске себя — найти призвание, обрести поддерживающее окружение и точку опоры</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- ADVANTAGES -->
+<section id="advantages" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="adv-header aos">
+        <span class="badge">Ваши преимущества</span>
+        <h2 class="section-title">Почему выбирают <span>Super Jump</span></h2>
+        <p class="section-intro" style="margin: 0 auto;">Уникальность методики — в простоте, скорости первых результатов и долгосрочном позитивном эффекте для всей жизни.</p>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card aos aos-d1">
+          <span class="adv-icon">⏱️</span>
+          <h3>Всего 1 час в день</h3>
+          <p>Никакой долгой теории. Занятия проходят онлайн по 1 часу ежедневно — идеально встраиваются в любой плотный график.</p>
+        </div>
+        <div class="adv-card aos aos-d2">
+          <span class="adv-icon">⚡</span>
+          <h3>Эффект со 2-го дня</h3>
+          <p>Большинство участников чувствуют прилив вдохновения, снижение тревоги и улучшение сна уже после второго занятия.</p>
+        </div>
+        <div class="adv-card aos aos-d3">
+          <span class="adv-icon">👫</span>
+          <h3>Поддерживающий клуб</h3>
+          <p>После 10 дней вы не остаётесь одни — вас ждёт тёплое сообщество единомышленников и закрытый чат поддержки навсегда.</p>
+        </div>
+        <div class="adv-card aos aos-d4">
+          <span class="adv-icon">💯</span>
+          <h3>Гарантия результата</h3>
+          <p>Если вы добросовестно выполните все упражнения и не почувствуете улучшений — мы вернём полную стоимость без лишних вопросов.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- COMMUNITY -->
+<section id="community" class="section">
+  <div style="padding: 5rem 0; background: linear-gradient(135deg, #fff8d6, #fef3c7);">
+    <div class="container">
+      <div class="community-header aos">
+        <span class="badge">Наше сообщество</span>
+        <h2 class="section-title">Интеллект-клуб <span>Super Jump</span></h2>
+      </div>
+      <div class="community-grid">
+        <div class="community-text aos aos-left">
+          <p>Наше сообщество — это люди, выбравшие путь развития, света, любви к жизни и искренней поддержки друг друга. Здесь каждый находит единомышленников и надёжных друзей.</p>
+          <p>Мы объединяем партнёров из разных уголков планеты: Россия, СНГ, Европа, Азия. Вместе проводим встречи, учимся управлять стрессом, растём профессионально и открываем новые школы интеллект-тренеров.</p>
+          <div class="community-values">
+            <span class="val-tag">✦ Искренность</span>
+            <span class="val-tag">✦ Взаимопомощь</span>
+            <span class="val-tag">✦ Постоянный рост</span>
+            <span class="val-tag">✦ Энергия добра</span>
+          </div>
+        </div>
+        <div class="stats-grid aos aos-right">
+          <div class="stat-box">
+            <span class="stat-ico">🔥</span>
+            <span class="stat-num">400000+</span>
+            <span class="stat-lbl">Вдохновлённых участников по всему миру</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-ico">🌍</span>
+            <span class="stat-num">20+</span>
+            <span class="stat-lbl">Стран без географических границ</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-ico">⚡</span>
+            <span class="stat-num">10</span>
+            <span class="stat-lbl">Дней до первой трансформации</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-ico">💯</span>
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">Гарантия результата при выполнении практик</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- CALCULATOR -->
+<section id="calculator" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="calc-header aos">
+        <span class="badge">Форматы участия</span>
+        <h2 class="section-title">Выберите <span>идеальный формат</span></h2>
+        <p class="section-intro" style="margin: 0 auto;">Определите наиболее комфортный способ прохождения программы под ваши личные цели и темп жизни.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="format-list">
+          <div class="format-item active" onclick="selectFormat('group', this)">
+            <span class="fi-icon">👫</span>
+            <div>
+              <strong>Групповой интенсив (10 дней)</strong>
+              <span>Оптимально для старта, сильная энергия группы</span>
+            </div>
+          </div>
+          <div class="format-item" onclick="selectFormat('individual', this)">
+            <span class="fi-icon">👤</span>
+            <div>
+              <strong>Индивидуальный VIP-формат</strong>
+              <span>Работа со Светланой 1 на 1, под ваш график</span>
+            </div>
+          </div>
+          <div class="format-item" onclick="selectFormat('family', this)">
+            <span class="fi-icon">🏠</span>
+            <div>
+              <strong>Семейный пакет (до 3 человек)</strong>
+              <span>Для пар и семей, кто хочет расти вместе</span>
+            </div>
+          </div>
+          <div class="format-item" onclick="selectFormat('trainer', this)">
+            <span class="fi-icon">✦</span>
+            <div>
+              <strong>Стать Интеллект-тренером</strong>
+              <span>Обучение профессии с правом преподавания</span>
+            </div>
+          </div>
+        </div>
+        <div class="calc-details" id="calcDetails">
+          <h3 id="calcFormatTitle">Групповой интенсив</h3>
+          <p class="c-dur" id="calcDuration">10 дней по 1 часу ежедневно</p>
+          <p class="c-size" id="calcGroupSize">До 10 человек в Zoom / Skype / Telegram</p>
+          <ul id="calcFeats">
+            <li>Базовые упражнения Super Jump в полном объёме</li>
+            <li>Доступ в закрытый чат поддержки навсегда</li>
+            <li>Месяц участия в Интеллект-клубе в подарок</li>
+          </ul>
+          <p class="calc-note">*Даты ближайших потоков уточняйте у наставника. Количество мест строго ограничено.</p>
+          <a href="https://t.me/Svetlana_AntonovaB" target="_blank" class="btn-primary" style="font-size: 0.9rem; padding: 0.8rem 1.8rem;">
+            ✈ Узнать стоимость и дату
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div style="padding: 5rem 0; background: linear-gradient(135deg, #fff8d6, #fffdf4);">
+    <div class="container">
+      <div class="gallery-header aos">
+        <span class="badge">Атмосфера встреч</span>
+        <h2 class="section-title">Яркая <span>фотогалерея</span></h2>
+        <p class="section-intro" style="margin: 0.5rem auto 0;">Живые моменты, тёплые встречи и незабываемая атмосфера нашего сообщества</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item aos aos-d1" onclick="openGalleryLightbox(0)">
+          <img src="img/2.jpg" alt="Светлана Антонова">
+          <div class="gallery-overlay"><span>Трансформация</span></div>
+        </div>
+        <div class="gallery-item aos aos-d2" onclick="openGalleryLightbox(1)">
+          <img src="img/3.jpg" alt="Атмосфера Super Jump">
+          <div class="gallery-overlay"><span>Энергия группы</span></div>
+        </div>
+        <div class="gallery-item aos aos-d3" onclick="openGalleryLightbox(2)">
+          <img src="img/4.jpg" alt="Результаты">
+          <div class="gallery-overlay"><span>Рост и развитие</span></div>
+        </div>
+        <div class="gallery-item aos aos-d4" onclick="openGalleryLightbox(3)">
+          <img src="img/6.jpg" alt="Яркие моменты">
+          <div class="gallery-overlay"><span>Яркие моменты</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY LIGHTBOX -->
+<div class="lightbox" id="galleryLightbox">
+  <button class="lightbox-close" onclick="closeGalleryLightbox()">✕</button>
+  <img src="" id="galleryLightboxImg" alt="Фото">
+  <div class="lightbox-nav">
+    <button class="lightbox-btn" onclick="changeGallery(-1)">&#8592;</button>
+    <span id="galleryCounter">1 / 4</span>
+    <button class="lightbox-btn" onclick="changeGallery(1)">&#8594;</button>
+  </div>
+</div>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- VIDEOS -->
+<section id="videos" class="section">
+  <div style="padding: 5rem 0; background: var(--cream);">
+    <div class="container">
+      <div class="videos-header aos">
+        <span class="badge">Полезные материалы</span>
+        <h2 class="section-title">Видеообзоры и <span>выступления</span></h2>
+        <p class="section-intro" style="margin: 0 auto;">Посмотрите короткие видеоматериалы, чтобы лучше понять ценность методики Super Jump и познакомиться со школой.</p>
+      </div>
+      <div class="videos-grid">
+        <div class="video-card aos aos-d1" onclick="openVideoModal('https://rutube.ru/play/embed/c6e4660768cc75a4820cf6d666aff7ca/?p=lhP7YXwOvLdqm2P95LqGUA')">
+          <div class="video-thumb">
+            <img src="https://pic.rtbcdn.ru/video/2026-05-06/56/f6/56f6e609021aa7dc57e246ebd3a01647.jpg" alt="Презентация курса">
+            <div class="video-play-btn">
+              <div class="play-circle">▶</div>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>Презентация курса</h4>
+            <p>Что такое Super Jump за 5 минут? Суть методики</p>
+          </div>
+        </div>
+        <div class="video-card aos aos-d2" onclick="openVideoModal('https://rutube.ru/play/embed/b0454719bd9bcfc895b6a4d5de42b9bb')">
+          <div class="video-thumb">
+            <img src="https://pic.rtbcdn.ru/video/2026-06-10/b0/45/b0454719bd9bcfc895b6a4d5de42b9bb.jpg" alt="Атмосфера Super Jump" onerror="this.src='https://pic.rtbcdn.ru/video/2026-05-06/2c/b0/2cb0b3c5b33500996e1540e610de588c.jpg'">
+            <div class="video-play-btn">
+              <div class="play-circle">▶</div>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>Атмосфера Super Jump</h4>
+            <p>Живая атмосфера занятий и результаты участников</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal">
+  <div class="video-modal-inner">
+    <button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+    <iframe id="videoFrame" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+  </div>
+</div>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- CTA BANNER -->
+<section id="cta-banner" class="section">
+  <div class="container">
+    <span class="badge">Трансформация ждёт</span>
+    <h2>Зажгите своё <em style="font-style: italic;">внутреннее солнце</em></h2>
+    <p>Каждый поток интенсива Super Jump — это десятки счастливых историй людей, которые вернули контроль над собственной жизнью. Сделайте первый шаг уже сегодня!</p>
+    <div class="cta-btn-wrap">
+      <a href="https://account.superjump.com/register/187358" target="_blank" class="btn-cta">⚡ Начать трансформацию</a>
+      <a href="https://t.me/Svetlana_AntonovaB" target="_blank" class="btn-cta" style="background: rgba(255,255,255,0.15); color: white; backdrop-filter: blur(8px); box-shadow: none;">✈ Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<!-- CONTACTS -->
+<section id="contacts" class="section">
+  <div style="padding: 5rem 0 4rem; background: var(--cream);">
+    <div class="container">
+      <div class="contacts-header aos">
+        <span class="badge">Связь со мной</span>
+        <h2 class="section-title">Официальные <span>контакты</span></h2>
+        <p class="section-intro" style="margin: 0.5rem auto 0;">Свяжитесь удобным способом, чтобы задать вопрос об интенсивах или начать путь к трансформации</p>
+      </div>
+      <div class="contacts-grid">
+        <a href="https://account.superjump.com/register/187358" target="_blank" class="contact-card aos aos-d1">
+          <div class="contact-icon" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">⚡</div>
+          <div class="contact-label">Вступить в Super Jump</div>
+        </a>
+        <a class="contact-card aos aos-d1">
+          <div class="contact-icon" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe);">✉</div>
+          <div class="contact-label">Электронная почта</div>
+          <div class="contact-value">svetlaia5668@mail.ru</div>
+        </a>
+        <a href="https://t.me/Svetlana_AntonovaB" target="_blank" class="contact-card aos aos-d2">
+          <div class="contact-icon" style="background: linear-gradient(135deg, #dbeafe, #93c5fd);">✈</div>
+          <div class="contact-label">Telegram</div>
+          <div class="contact-value">@Svetlana_AntonovaB</div>
+        </a>
+        <a href="https://vk.com/id287505805" target="_blank" class="contact-card aos aos-d3">
+          <div class="contact-icon" style="background: linear-gradient(135deg, #dbeafe, #60a5fa);">В</div>
+          <div class="contact-label">ВКонтакте</div>
+          <div class="contact-value">vk.com/id287505805</div>
+        </a>
+        <a href="tel:+79527088435" class="contact-card aos aos-d4">
+          <div class="contact-icon" style="background: linear-gradient(135deg, #d1fae5, #86efac);">📞</div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-value">8 952 708-84-35</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Светлана Антонова</span>
+  <p>Сертифицированный интеллект-тренер международной системы Super Jump</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="https://t.me/Svetlana_AntonovaB" target="_blank">Telegram</a> &nbsp;·&nbsp;
+    <a href="https://vk.com/id287505805" target="_blank">ВКонтакте</a> &nbsp;·&nbsp;
+  </p>
+  <p style="margin-top: 0.8rem; opacity: 0.6;">© 2026 Светлана Антонова. Все права защищены.</p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
+
+<script>
+  /* ===== PARTICLES ===== */
+  (function() {
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    const COLORS = ['#f5c518', '#f59e0b', '#fde68a', '#fef3c7', '#e0a800'];
+    function createParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -(Math.random() * 0.5 + 0.2),
+        a: Math.random(),
+        da: (Math.random() - 0.5) * 0.008
+      };
+    }
+    for (let i = 0; i < 55; i++) particles.push(createParticle());
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy; p.a += p.da;
+        if (p.a <= 0 || p.a >= 1) p.da *= -1;
+        if (p.y < -10) { particles[i] = createParticle(); particles[i].y = canvas.height + 10; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.a));
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  })();
+
+  /* ===== NAVBAR ===== */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  function toggleMobileMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  /* ===== AOS (Animate on scroll) ===== */
+  const aosObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.aos').forEach(el => aosObserver.observe(el));
+
+  /* ===== TEST ===== */
+  const testResults = [
+    { label: 'Высокая энергия', title: 'Ваш ресурс на подъёме!', text: 'Отлично! Ваш энергетический уровень высок. Интенсив Super Jump поможет закрепить результат и открыть новые горизонты роста.' },
+    { label: 'Хороший потенциал', title: 'Есть скрытые ресурсы', text: 'Вы держитесь хорошо, но у вас есть нераскрытые ресурсы энергии. Практики Super Jump помогут их активировать и выйти на новый уровень.' },
+    { label: 'Нужна перезагрузка', title: 'Пора восполнить силы', text: 'Признаков усталости достаточно. Super Jump создан именно для таких ситуаций — уже на 2-й день вы почувствуете разницу. Действуйте сейчас!' },
+    { label: 'Критический уровень', title: 'Срочно нужна поддержка', text: 'У вас явные признаки эмоционального истощения. Super Jump даёт быстрый эффект — не откладывайте! Напишите Светлане и начните уже сегодня.' }
+  ];
+  function toggleTestCard(el) {
+    el.classList.toggle('active');
+    updateTest();
+  }
+  function updateTest() {
+    const count = document.querySelectorAll('.test-card.active').length;
+    const pct = Math.round(count / 8 * 100);
+    document.getElementById('checkedCount').textContent = count;
+    document.getElementById('testPercent').textContent = pct + '%';
+    document.getElementById('progressBar').style.width = pct + '%';
+    const box = document.getElementById('testResultBox');
+    if (count === 0) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    let idx = count <= 2 ? 0 : count <= 4 ? 1 : count <= 6 ? 2 : 3;
+    const r = testResults[idx];
+    document.getElementById('resultLabel').textContent = r.label;
+    document.getElementById('resultTitle').textContent = r.title;
+    document.getElementById('resultText').textContent = r.text;
+  }
+
+  /* ===== PEARLS TABS ===== */
+  function showPearl(idx, btn) {
+    document.querySelectorAll('.pearl-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pearl-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('pearl-' + idx).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ===== CALCULATOR ===== */
+  const formats = {
+    group: {
+      title: 'Групповой интенсив',
+      dur: '10 дней по 1 часу ежедневно',
+      size: 'До 10 человек в Zoom / Skype / Telegram',
+      feats: ['Базовые упражнения Super Jump в полном объёме', 'Доступ в закрытый чат поддержки навсегда', 'Месяц участия в Интеллект-клубе в подарок']
+    },
+    individual: {
+      title: 'Индивидуальный VIP-формат',
+      dur: 'Гибкий график — под ваш ритм жизни',
+      size: 'Индивидуальная работа 1 на 1 со Светланой',
+      feats: ['Персональная программа под ваши запросы', 'Глубокая проработка личных барьеров', 'Приоритетная поддержка и обратная связь']
+    },
+    family: {
+      title: 'Семейный пакет',
+      dur: '10 дней для семьи (до 3 участников)',
+      size: 'Совместные занятия онлайн',
+      feats: ['Укрепление семейных связей через практики', 'Общее ментальное пространство и рост', 'Специальные бонусы для семейных пар']
+    },
+    trainer: {
+      title: 'Стать Интеллект-тренером',
+      dur: 'Полный обучающий курс по профессии',
+      size: 'Право преподавания и открытия школы',
+      feats: ['Сертификат международного образца', 'Наставничество и поддержка на старте', 'Готовая бизнес-система с первым доходом']
+    }
+  };
+  function selectFormat(key, el) {
+    document.querySelectorAll('.format-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    const f = formats[key];
+    document.getElementById('calcFormatTitle').textContent = f.title;
+    document.getElementById('calcDuration').textContent = f.dur;
+    document.getElementById('calcGroupSize').textContent = f.size;
+    const ul = document.getElementById('calcFeats');
+    ul.innerHTML = f.feats.map(feat => '<li>' + feat + '</li>').join('');
+  }
+
+  /* ===== CERT LIGHTBOX ===== */
+  const certImgs = ['img/cert-1.jpg', 'img/cert-2.jpg', 'img/cert-3.jpg'];
+  let certIdx = 0;
+  function openCertLightbox(i) {
+    certIdx = i;
+    document.getElementById('certLightboxImg').src = certImgs[i];
+    document.getElementById('certCounter').textContent = (i + 1) + ' / ' + certImgs.length;
+    document.getElementById('certLightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCertLightbox() {
+    document.getElementById('certLightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function changeCert(dir) {
+    certIdx = (certIdx + dir + certImgs.length) % certImgs.length;
+    document.getElementById('certLightboxImg').src = certImgs[certIdx];
+    document.getElementById('certCounter').textContent = (certIdx + 1) + ' / ' + certImgs.length;
+  }
+  document.getElementById('certLightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeCertLightbox();
+  });
+
+  /* ===== GALLERY LIGHTBOX ===== */
+  const galleryImgs = ['img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg'];
+  let galleryIdx = 0;
+  function openGalleryLightbox(i) {
+    galleryIdx = i;
+    document.getElementById('galleryLightboxImg').src = galleryImgs[i];
+    document.getElementById('galleryCounter').textContent = (i + 1) + ' / ' + galleryImgs.length;
+    document.getElementById('galleryLightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGalleryLightbox() {
+    document.getElementById('galleryLightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function changeGallery(dir) {
+    galleryIdx = (galleryIdx + dir + galleryImgs.length) % galleryImgs.length;
+    document.getElementById('galleryLightboxImg').src = galleryImgs[galleryIdx];
+    document.getElementById('galleryCounter').textContent = (galleryIdx + 1) + ' / ' + galleryImgs.length;
+  }
+  document.getElementById('galleryLightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeGalleryLightbox();
+  });
+
+  /* ===== VIDEO MODAL ===== */
+  function openVideoModal(url) {
+    document.getElementById('videoFrame').src = url;
+    document.getElementById('videoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeVideoModal() {
+    document.getElementById('videoFrame').src = '';
+    document.getElementById('videoModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) closeVideoModal();
+  });
+
+  /* ===== KEYBOARD NAVIGATION ===== */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeCertLightbox();
+      closeGalleryLightbox();
+      closeVideoModal();
+    }
+    const certOpen = document.getElementById('certLightbox').classList.contains('active');
+    const galOpen = document.getElementById('galleryLightbox').classList.contains('active');
+    if (certOpen) {
+      if (e.key === 'ArrowLeft') changeCert(-1);
+      if (e.key === 'ArrowRight') changeCert(1);
+    }
+    if (galOpen) {
+      if (e.key === 'ArrowLeft') changeGallery(-1);
+      if (e.key === 'ArrowRight') changeGallery(1);
+    }
+  });
+
+  /* ===== COUNTER ANIMATION ===== */
+  function animateCount(el, target, suffix) {
+    let start = 0;
+    const dur = 1500;
+    const step = 16;
+    const inc = target / (dur / step);
+    const timer = setInterval(() => {
+      start += inc;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start) + suffix;
+    }, step);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const text = el.textContent;
+        const num = parseInt(text);
+        const suffix = text.replace(/[0-9]/g, '');
+        animateCount(el, num, suffix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
